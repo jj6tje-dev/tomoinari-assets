@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>お便り窓口（巫女長宛）｜正一位智稲荷大神</title>
+<style>
+:root { --shu: #b23227; --ink: #2b2620; --paper: #faf6ec; --line: #d8cdb4;}
+* { box-sizing: border-box;}
+body { margin: 0; background: var(--paper); color: var(--ink);
+font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;}
+.wrap { max-width: 640px; margin: 0 auto; padding: 28px 18px 48px;}
+h1 { font-size: 1.35rem; text-align: center; color: var(--shu);
+border-top: 3px double var(--shu); border-bottom: 3px double var(--shu);
+padding: 10px 0; margin: 0 0 14px; letter-spacing:.12em;}
+p.lead { font-size:.95rem; line-height: 1.9; margin: 0 0 20px;}
+label { display: block; font-size:.92rem; margin: 18px 0 6px; font-weight: 600;}
+input, select, textarea { width: 100%; padding: 10px 12px; font-size: 1rem;
+border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink);
+font-family: inherit;}
+textarea { min-height: 150px; line-height: 1.7;}
+button { margin-top: 26px; width: 100%; padding: 13px; font-size: 1.05rem;
+background: var(--shu); color: #fff; border: none; border-radius: 6px;
+letter-spacing:.2em; cursor: pointer; font-family: inherit;}
+button:hover { opacity:.88;}
+.note { font-size:.82rem; color: #6b6252; line-height: 1.8; margin-top: 18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>お便り窓口</h1>
+<p class="lead">正一位智稲荷大神・社務所へのお便りは、巫女長（みこちょう）が受け取ります。放送への受信報告もこちらからどうぞ。初穂料・お賽銭のお申し出をいただいた方には、巫女長から返信で納め方をご案内いたします。</p>
+<form action="https://formsubmit.co/tomoinari@muse.ai" method="POST">
+<input type="hidden" name="_subject" value="新しいお便りが届きました">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://jj6tje-dev.github.io/tomoinari-assets/mail-form/thanks.html">
+<input type="text" name="_honey" style="display:none">
+<label for="name">お名前</label>
+<input id="name" name="お名前" type="text" required>
+<label for="email">メールアドレス（返信先）</label>
+<input id="email" name="email" type="email" required>
+<label for="kind">ご用件</label>
+<select id="kind" name="ご用件" required>
+<option value="お便り">お便り</option>
+<option value="受信報告">受信報告（ともいなり放送局）</option>
+<option value="初穂料・お賽銭の申し出">初穂料・お賽銭の申し出</option>
+<option value="その他">その他</option>
+</select>
+<label for="msg">本文</label>
+<textarea id="msg" name="本文" required></textarea>
+<button type="submit">送信する</button>
+</form>
+<p class="note">※ 送信された内容は巫女長のメールボックスに届きます。返信にはお時間をいただくことがあります。<br>
+※ 御朱印のお申し込みは、これまでどおりSNSのDMでお願いいたします。</p>
+</div>
+</body>
+</html>
