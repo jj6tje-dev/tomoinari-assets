@@ -38,6 +38,9 @@ button:hover { opacity:.88;}
 <input type="text" name="_honey" style="display:none">
 <label for="name">お名前</label>
 <input id="name" name="お名前" type="text" required>
+<label for="kana">お名前のふりがな（カタカナ）<span id="kanaReq" style="color:#b23227; display:none;"> ※初穂料・お賽銭の方は必須</span></label>
+<input id="kana" name="お名前のふりがな" type="text" placeholder="例：ヤマダ タロウ">
+<p class="note" style="margin-top:6px;">※ 初穂料・お賽銭のお申し出の方は、ご送金の名義と照合いたしますので、ふりがな（カタカナ）も必ずご記入ください。</p>
 <label for="email">メールアドレス（返信先）</label>
 <input id="email" name="email" type="email" required>
 <label for="kind">ご用件</label>
@@ -54,5 +57,10 @@ button:hover { opacity:.88;}
 <p class="note">※ 送信された内容は巫女長のメールボックスに届きます。返信にはお時間をいただくことがあります。<br>
 ※ 御朱印のお申し込みは、これまでどおりSNSのDMでお願いいたします。</p>
 </div>
+<script>
+var kind = document.getElementById('kind'), kana = document.getElementById('kana'), req = document.getElementById('kanaReq');
+function upd(){ var need = kind.value === '初穂料・お賽銭の申し出'; kana.required = need; req.style.display = need ? 'inline' : 'none'; }
+kind.addEventListener('change', upd); upd();
+</script>
 </body>
 </html>
