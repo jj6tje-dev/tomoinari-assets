@@ -25,6 +25,8 @@ background: var(--shu); color: #fff; border: none; border-radius: 6px;
 letter-spacing:.2em; cursor: pointer; font-family: inherit;}
 button:hover { opacity:.88;}
 .note { font-size:.82rem; color: #6b6252; line-height: 1.8; margin-top: 18px;}
+.radios label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 6px 16px 6px 0;}
+.radios input { width: auto;}
 </style>
 </head>
 <body>
@@ -50,6 +52,13 @@ button:hover { opacity:.88;}
 <option value="初穂料・お賽銭の申し出">初穂料・お賽銭の申し出</option>
 <option value="その他">その他</option>
 </select>
+<div id="payBlock" style="display:none;">
+<label>送金方法の希望（初穂料・お賽銭の方）</label>
+<div class="radios">
+<label><input type="radio" name="送金方法の希望" value="ことら送金" id="pay1">ことら送金</label>
+<label><input type="radio" name="送金方法の希望" value="銀行振込" id="pay2">銀行振込</label>
+</div>
+</div>
 <label for="msg">本文</label>
 <textarea id="msg" name="本文" required></textarea>
 <button type="submit">送信する</button>
@@ -59,7 +68,8 @@ button:hover { opacity:.88;}
 </div>
 <script>
 var kind = document.getElementById('kind'), kana = document.getElementById('kana'), req = document.getElementById('kanaReq');
-function upd(){ var need = kind.value === '初穂料・お賽銭の申し出'; kana.required = need; req.style.display = need ? 'inline' : 'none'; }
+var payBlock = document.getElementById('payBlock'), pay1 = document.getElementById('pay1');
+function upd(){ var need = kind.value === '初穂料・お賽銭の申し出'; kana.required = need; req.style.display = need ? 'inline' : 'none'; payBlock.style.display = need ? 'block' : 'none'; pay1.required = need; }
 kind.addEventListener('change', upd); upd();
 </script>
 </body>
