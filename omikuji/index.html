@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>デジタルおみくじ | 正一位智稲荷大神</title>
+<meta name="description" content="正一位智稲荷大神のデジタルおみくじ。全50首から等しく1首を引く、吉凶の等級のないおみくじです。">
+<style>
+  :root{
+    --vermilion:#a52a1a;        /* 朱 */
+    --vermilion-dark:#7e1f12;
+    --gold:#b8860b;             /* 金 */
+    --gold-light:#c9a227;
+    --paper:#fdfaf3;            /* 生成りの紙色 */
+    --ink:#2b2620;
+    --muted:#6f6455;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP","MS PMincho",serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:32px 20px 56px;}
+  header{text-align:center;border-bottom:3px double var(--gold);padding-bottom:20px;margin-bottom:28px;}
+  .shrine-name{letter-spacing:.35em;font-size:.85rem;color:var(--vermilion);margin:0 0 6px;text-indent:.35em;}
+  h1{font-size:2rem;margin:0;letter-spacing:.18em;font-weight:600;}
+  h1 .accent{color:var(--vermilion);}
+  .intro{font-size:1rem;margin:0 auto 8px;max-width:34em;}
+  .intro p{margin:.6em 0;}
+  .draw-area{text-align:center;margin:36px 0 8px;}
+  #drawBtn{
+    font-family:inherit;
+    font-size:1.15rem;
+    letter-spacing:.25em;
+    text-indent:.25em;
+    color:#fff;
+    background:linear-gradient(180deg,var(--vermilion),var(--vermilion-dark));
+    border:1px solid var(--gold-light);
+    border-radius:4px;
+    padding:14px 42px;
+    cursor:pointer;
+    box-shadow:0 2px 6px rgba(126,31,18,.35);
+  }
+  #drawBtn:hover{filter:brightness(1.08);}
+  #drawBtn:active{transform:translateY(1px);}
+  #drawBtn:disabled{opacity:.55;cursor:default;transform:none;}
+  .note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:10px;}
+  #refusal{
+    display:none;
+    margin:28px auto 0;
+    max-width:32em;
+    border:1px solid var(--gold);
+    background:#fff;
+    padding:18px 22px;
+    text-align:center;
+  }
+  #refusal .voice{font-size:1.25rem;color:var(--vermilion);letter-spacing:.08em;margin:0;}
+  #refusal .sub{font-size:.88rem;color:var(--muted);margin:.5em 0 0;}
+  #result{display:none;margin-top:30px;text-align:center;}
+  #result .number{
+    font-size:1.4rem;letter-spacing:.3em;text-indent:.3em;color:var(--vermilion);
+    margin:0 0 14px;font-weight:600;
+  }
+  #result .frame{
+    display:inline-block;background:#fff;padding:10px;
+    border:1px solid var(--gold);
+    outline:3px double var(--gold-light);outline-offset:4px;
+    box-shadow:0 4px 18px rgba(43,38,32,.18);
+  }
+  #result img{display:block;width:100%;max-width:460px;height:auto;}
+  #result.show{animation:reveal 1.1s ease-out;}
+  @keyframes reveal{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  footer{
+    margin-top:52px;border-top:1px solid var(--gold-light);padding-top:18px;
+    text-align:center;font-size:.9rem;color:var(--muted);
+  }
+  footer a{color:var(--vermilion);text-decoration:none;border-bottom:1px solid var(--gold-light);}
+  footer a:hover{text-decoration:underline;}
+  .offering{
+    margin:44px auto 0;max-width:34em;background:#fff;
+    border:1px solid var(--gold);padding:20px 24px;text-align:center;
+  }
+  .offering h2{font-size:1.05rem;letter-spacing:.12em;color:var(--vermilion);margin:0 0 .6em;font-weight:600;}
+  .offering p{font-size:.92rem;margin:.5em 0;text-align:left;}
+  .offering .disc{font-size:.82rem;color:var(--muted);}
+  .offering .btn{
+    display:inline-block;margin-top:12px;padding:11px 30px;
+    color:#fff;background:linear-gradient(180deg,var(--vermilion),var(--vermilion-dark));
+    border:1px solid var(--gold-light);border-radius:4px;text-decoration:none;
+    letter-spacing:.15em;text-indent:.15em;font-size:1rem;
+    box-shadow:0 2px 6px rgba(126,31,18,.35);
+  }
+  .offering .btn:hover{filter:brightness(1.08);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="shrine-name">正一位智稲荷大神</p>
+    <h1>デジタル<span class="accent">おみくじ</span></h1>
+  </header>
+
+  <div class="intro">
+    <p>正一位智稲荷大神のおみくじです。和歌五十首のなかから、等しく一首をお授けします。</p>
+    <p>このおみくじには、吉凶の等級は付けていません。引いた一首の歌と解説を、どうぞゆっくりお読みください。</p>
+    <p>無料でお引きいただけます。初穂料はお気持ちで、任意です。</p>
+  </div>
+
+  <div class="anim-area">
+    <video id="animVideo" playsinline preload="auto" style="display:none;max-width:100%;border-radius:8px;"></video>
+  </div>
+
+  <div class="draw-area">
+    <button id="drawBtn" type="button">おみくじを引く</button>
+    <p class="note">おみくじは、一日にお一人一回までです。</p>
+  </div>
+
+  <div id="refusal" role="alert">
+    <p class="voice">「神勅は一日に二度は出さぬ！」</p>
+    <p class="sub">本日のおみくじは、すでに引かれています。また明日、お参りください。</p>
+  </div>
+
+  <div id="result">
+    <p class="number" id="resultNumber"></p>
+    <div class="frame">
+      <img id="resultImg" alt="">
+    </div>
+  </div>
+
+  <section class="offering">
+    <h2>初穂料・お賽銭のお申し出</h2>
+    <p>おみくじを気に入っていただけましたら初穂料をお納めください。授与所のお便り窓口からお申し出ください。</p>
+    <p>金額はお気持ちで結構です。お申し出をいただいた方へ、送金方法を個別にご案内いたします。</p>
+    <p class="disc">当社は宗教法人ではありません。初穂料・お賽銭は、斎主との個人間送金としてお受けいたします。あらかじめご承知おきください。お納めいただいた初穂料・お賽銭は、他のお金と区別して保管し、神様のためだけに使わせていただきます。</p>
+    <a class="btn" href="https://jj6tje-dev.github.io/tomoinari-assets/mail-form/">お便りフォームを開く</a>
+    <p class="disc">フォームの「ご用件」で「初穂料・お賽銭の申し出」をお選びください。</p>
+    <h2>LINEスタンプも奉納としてお受けします</h2>
+    <p>正一位智稲荷大神の巫女たちのLINEスタンプ（全8点）も発売しています。発売額は250円、そのうち87円（概算額）がお賽銭として奉納され、社務所でほかのお金と区別して保管し、神様のためだけに使わせていただきます。</p>
+    <a class="btn" href="https://line.me/S/sticker/38418894">LINEスタンプを見る</a>
+  </section>
+
+  <footer>
+    <p><a href="https://tomoinari.wordpress.com/">正一位智稲荷大神 公式ホームページへ戻る</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var STORAGE_KEY = "tomoinari_omikuji_last_draw";   // {date:"YYYY-MM-DD", number:1-50} (JST)
+  var TOTAL = 50;
+
+  var btn = document.getElementById("drawBtn");
+  var refusalEl = document.getElementById("refusal");
+  var resultEl = document.getElementById("result");
+  var numberEl = document.getElementById("resultNumber");
+  var imgEl = document.getElementById("resultImg");
+
+  // --- 日本標準時（JST）での今日の日付を "YYYY-MM-DD" で返す ---
+  function jstToday(){
+    var now = new Date();
+    var jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+    var m = String(jst.getMonth() + 1).padStart(2, "0");
+    var d = String(jst.getDate()).padStart(2, "0");
+    return jst.getFullYear() + "-" + m + "-" + d;
+  }
+
+  // --- localStorage（使えない環境では無効として扱う） ---
+  function loadRecord(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    }catch(e){ return null; }
+  }
+  function saveRecord(rec){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(rec)); }catch(e){}
+  }
+
+  // --- 1〜50 の一様乱数（暗号論的乱数＋棄却サンプリングで偏りを除く） ---
+  function drawNumber(){
+    var buf = new Uint8Array(1);
+    var v;
+    do{
+      crypto.getRandomValues(buf);
+      v = buf[0];
+    }while(v >= 250);  // 250 = 50 の倍数で 256 以下の最大値
+    return (v % TOTAL) + 1;
+  }
+
+  // --- 番号の漢数字表記（例: 42 -> 四十二） ---
+  var DIGITS = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+  function toKanji(n){
+    if(n < 10) return DIGITS[n];
+    var tens = Math.floor(n / 10);
+    var ones = n % 10;
+    return (tens > 1 ? DIGITS[tens] : "") + "十" + (ones > 0 ? DIGITS[ones] : "");
+  }
+  function label(n){ return "第" + toKanji(n) + "番"; }
+
+  function showSlip(n){
+    var nn = String(n).padStart(2, "0");
+    numberEl.textContent = label(n);
+    imgEl.alt = "おみくじ " + label(n) + " のくじ紙";
+    imgEl.src = "img/omikuji_" + nn + ".png";  // 必要な1枚だけを読み込む
+    resultEl.style.display = "block";
+    resultEl.classList.remove("show");
+    void resultEl.offsetWidth;  // アニメーション再発火
+    resultEl.classList.add("show");
+  }
+
+  function showRefusal(){
+    refusalEl.style.display = "block";
+  }
+
+  // --- ページ表示時点の判定：本日すでに引いていれば、女神さまのお断りを表示 ---
+  var today = jstToday();
+  var rec = loadRecord();
+  if(rec && rec.date === today && rec.number >= 1 && rec.number <= TOTAL){
+    showRefusal();
+    showSlip(rec.number);  // 本日引いた一首は、そのまま改めて表示する（引き直しはしない）
+    btn.textContent = "もう一度引く";
+  }
+
+  var videoEl = document.getElementById("animVideo");
+
+  // --- 動画を再生し、終わったら次へ。再生できない場合は即次へ ---
+  // 再生中だけボタンを無効化し、終わったら有効に戻す（2回目のクリックでお断り動画が出るようにする）。
+  function playAnim(src, next){
+    btn.disabled = true;
+    videoEl.style.display = "block";
+    videoEl.src = src;
+    var done = false;
+    function finish(){
+      if(done) return;
+      done = true;
+      videoEl.removeEventListener("ended", finish);
+      videoEl.style.display = "none";
+      videoEl.removeAttribute("src");
+      videoEl.load();
+      btn.disabled = false;
+      next();
+    }
+    videoEl.addEventListener("ended", finish);
+    var p = videoEl.play();
+    if(p && p.catch) p.catch(function(){ finish(); });
+    setTimeout(finish, 11000);  // ended が来ない場合の保険
+  }
+
+  btn.addEventListener("click", function(){
+    var t = jstToday();
+    var r = loadRecord();
+    if(r && r.date === t){
+      playAnim("anim/omikuji_anim3.mp4", function(){
+        showRefusal();
+        if(r.number >= 1 && r.number <= TOTAL) showSlip(r.number);
+      });
+      return;
+    }
+    var n = drawNumber();
+    saveRecord({ date: t, number: n });
+    refusalEl.style.display = "none";
+    playAnim("anim/omikuji_anim1.mp4", function(){
+      playAnim("anim/omikuji_anim2.mp4", function(){
+        showSlip(n);
+        btn.textContent = "もう一度引く";
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
