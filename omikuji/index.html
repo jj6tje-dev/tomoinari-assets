@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>デジタルおみくじ | 正一位智稲荷大神</title>
 <meta name="description" content="正一位智稲荷大神のデジタルおみくじ。全50首から等しく1首を引く、吉凶の等級のないおみくじです。">
+<!-- Google tag (gtag.js) - Google Analytics 4: 正一位智稲荷大神 デジタルおみくじ (G-CYX7NC5E4J) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CYX7NC5E4J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CYX7NC5E4J');
+</script>
 <style>
   :root{
     --vermilion:#a52a1a;        /* 朱 */
@@ -264,6 +272,7 @@
     }
     var n = drawNumber();
     saveRecord({ date: t, number: n });
+    if(typeof gtag === 'function'){ try{ gtag('event', 'draw', { 'slip_number': n }); }catch(e){} }
     refusalEl.style.display = "none";
     playAnim("anim/omikuji_anim1.mp4", function(){
       playAnim("anim/omikuji_anim2.mp4", function(){
